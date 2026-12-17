@@ -244,7 +244,9 @@ function navHTML(){
  $('chips').innerHTML=c;
 }
 function $(i){return document.getElementById(i)}
+function isEmpty(){return!C.rows.length&&!Object.keys(D).some(k=>/\d/.test(JSON.stringify({...D[k],k:0}).replace(/"k":0/,'')))}
 function curView(){const h=location.hash.slice(1);if(h==='accueil'||h==='reglages'||h==='charges'||/^bilan-(2026|2027)$/.test(h)||(h.startsWith('m-')&&MK.includes(h.slice(2))))return h;
+ if(isEmpty())return'accueil';
  const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');return MK.includes(k)?'m-'+k:'accueil'}
 function render(){
  view=curView();
@@ -396,7 +398,7 @@ function bilanHTML(y){
 function homeHTML(){
  const a=calcY('2026').t,b=calcY('2027').t;
  const card=(y,t)=>`<section class="card"><div class="sh"><h2>${y}</h2><a class="btn" href="#bilan-${y}" style="margin-left:auto">Voir le bilan</a></div><div class="tot">${kv('CA global',t.ca,'strong')+kv('CA '+esc(S.n3)+' HT',t.aH)+kv('CA digital',t.dB)+kv('Prélèvements',t.prel)+kv('Achats HT',t.pH)+kv('Résultat estimé',t.res,'res strong')}</div></section>`;
- const vide=!C.rows.length&&!Object.keys(D).some(k=>/\d/.test(JSON.stringify({...D[k],k:0}).replace(/"k":0/,"")));
+ const vide=isEmpty();
  return`<div class="head"><div><h1>Tableau de pilotage</h1><p>Une micro-entreprise, deux activités : nettoyage automobile (BIC) et produits digitaux (BNC).</p></div></div>
  ${vide?`<section class="card" style="border-color:var(--acc)"><div class="sh"><h2>Bienvenue 👋</h2></div><p style="margin:0 0 12px">Première ouverture : importez votre fichier de sauvegarde (enregistré dans Fichiers) pour retrouver tous vos chiffres.</p><button class="btn pri" data-act="import">Importer ma sauvegarde</button></section>`:''}
  ${chartBlock('ch-all','Chiffre d\'affaires et résultat, septembre 2026 – décembre 2027')}
